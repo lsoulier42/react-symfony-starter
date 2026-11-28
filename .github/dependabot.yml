@@ -1,0 +1,97 @@
+version: 2
+
+# Mises à jour automatiques, groupées par écosystème : une PR par lot tant que
+# les bumps restent mineurs ; les montées majeures (Symfony 8.3, FrankenPHP 2.x,
+# React 20, Postgres 19…) arrivent en PR individuelles pour être revues à part.
+updates:
+  # Backend : composer.json / composer.lock (Symfony, Doctrine, outils de qualité)
+  - package-ecosystem: "composer"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "06:00"
+      timezone: "Europe/Paris"
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "chore(backend)"
+    groups:
+      symfony:
+        patterns:
+          - "symfony/*"
+        update-types:
+          - "minor"
+          - "patch"
+      doctrine:
+        patterns:
+          - "doctrine/*"
+        update-types:
+          - "minor"
+          - "patch"
+      php-dev-tools:
+        dependency-type: "development"
+        update-types:
+          - "minor"
+          - "patch"
+
+  # Frontend : frontend/package.json + package-lock.json
+  - package-ecosystem: "npm"
+    directory: "/frontend"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "06:00"
+      timezone: "Europe/Paris"
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "chore(frontend)"
+    groups:
+      react:
+        patterns:
+          - "react"
+          - "react-dom"
+          - "@types/react"
+          - "@types/react-dom"
+          - "scheduler"
+        update-types:
+          - "minor"
+          - "patch"
+      frontend-dev-tools:
+        dependency-type: "development"
+        update-types:
+          - "minor"
+          - "patch"
+
+  # Images épinglées de docker-compose.yaml (postgres, node du service frontend, mailpit)
+  - package-ecosystem: "docker"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "06:00"
+      timezone: "Europe/Paris"
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "chore(docker)"
+    groups:
+      compose-images:
+        update-types:
+          - "minor"
+          - "patch"
+
+  # Image de base FrankenPHP du Dockerfile applicatif (tag épinglé 1.14.0-php8.6)
+  - package-ecosystem: "docker"
+    directory: "/docker/frankenphp"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "06:00"
+      timezone: "Europe/Paris"
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "chore(docker)"
+    groups:
+      frankenphp-image:
+        update-types:
+          - "minor"
+          - "patch"
