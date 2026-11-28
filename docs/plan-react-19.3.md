@@ -57,12 +57,15 @@ Correctif annexe issu de la même passe : `follow-redirects` 1.16.0 → 1.16.3 (
 
 ## 5. Suivi
 
-- `npm audit --omit=dev` : **0 vulnérabilité**.
-- `npm audit` complet : 13 avis restants, **tous en `devDependencies`** (`vite`, `zod`, `brace-expansion`,
-  `source-map-js`, chaîne `eslint` / `typescript-eslint` / `minimatch`). Leur correction impose des
-  montées majeures (Vite, ESLint 10 → typescript-eslint) : à planifier séparément.
+- `npm audit` : **0 vulnérabilité**, en production comme en développement.
+- Les 13 avis qui restaient en `devDependencies` (Vite, `zod`, `brace-expansion`, `source-map-js`,
+  chaîne `eslint` / `typescript-eslint` / `minimatch`) **ne sont plus d'actualité** : ils ont été
+  corrigés par des mineures dans les ranges `^` existants — `vite` 8.4.0, `eslint` 10.16.0,
+  `typescript-eslint` 8.74.0, puis `zod` 4.6.7, `source-map-js` 1.2.4 et `brace-expansion` 5.1.0
+  (`minimatch` 10 → 11 via `eslint` / `typescript-eslint`) — commit `9ba9460`. Il n'a fallu ni
+  montée majeure, ni `overrides`.
 - CI GitHub Actions : jobs `backend` (PHP 8.6), `frontend` (Node 24, lint + build) et `docker`
-  (image FrankenPHP) verts sur les commits `380b79f` et `b4a0abc`.
+  (image FrankenPHP) verts sur les commits `380b79f`, `b4a0abc` et `9ba9460`.
 
 ## 6. Références
 
