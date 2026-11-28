@@ -112,13 +112,14 @@ export function RegisterPage() {
               </Field>
             </div>
 
-            <Field label="Mot de passe" htmlFor="password" hint="8 caractères minimum">
+            <Field label="Mot de passe" htmlFor="password" hint="8 caractères minimum" error={fieldErrors.plainPassword}>
               <Input
                 id="password"
                 type="password"
                 autoComplete="new-password"
                 required
                 value={password}
+                invalid={Boolean(fieldErrors.plainPassword)}
                 onChange={(e) => setPassword(e.target.value)}
               />
             </Field>
