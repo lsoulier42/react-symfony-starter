@@ -441,12 +441,13 @@ falls below `COVERAGE_MIN` (set in `.github/workflows/ci.yml`, `80` by default i
 the script), `2` when the report is missing or unreadable. The threshold is a
 ratchet: raise it when the suite grows, never lower it to unblock a red build.
 
-Current floor: **84 %** of lines (168/199). The helpers (`QueryBuilderHelper`,
-`SluggerHelper`, `DateTimeHelper`), the `SlugTrait` / `SoftDeleteTrait` traits and
-the data fixtures are covered by unit tests in `tests/Helper`, `tests/Trait` and
-`tests/DataFixtures`. What remains is the OpenAPI decorator (1/10), the repository
-base class (1/11), `MeController` (15/16), `UserChecker` (6/7) and a handful of
-no-op lines no test can reach (empty private constructors, `eraseCredentials()`).
+Current floor: **90 %** of lines (181/199). Helpers, traits, data fixtures, the
+repository layer (`AbstractRepository` / `UserRepository`), `MeController` and
+`UserChecker` are covered by `tests/Helper`, `tests/Trait`, `tests/DataFixtures`,
+`tests/Repository`, `tests/Controller` and `tests/Security`. What remains is the
+OpenAPI decorator (1/10), `AppStory` (0/1), `Timestampable::getUpdatedAt()` and a
+handful of no-op lines no test can reach (empty private constructors,
+`eraseCredentials()`, `AbstractEntity::setId()` / `setUuid()`).
 
 The job runs Xdebug rather than pcov on purpose: pcov 1.0.12 does not instrument
 property-hook bodies (it reports a single hit on a line past the end of the file),
