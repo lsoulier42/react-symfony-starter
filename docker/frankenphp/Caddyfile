@@ -14,6 +14,19 @@
 	root * /var/www/html/public
 	encode zstd br gzip
 
+	# En-têtes de sécurité appliqués à toutes les réponses (API + SPA).
+	# HSTS est inerte en dev sur HTTP ; il devient actif dès que TLS termine en amont.
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		Permissions-Policy "camera=(), microphone=(), geolocation=()"
+		Cross-Origin-Opener-Policy "same-origin"
+		Cross-Origin-Resource-Policy "same-origin"
+		-Server
+	}
+
 	# API Symfony / API Platform (+ Swagger UI /api/docs).
 	@api path /api /api/*
 	handle @api {
@@ -22,6 +35,9 @@
 
 	# SPA React buildée (make frontend-build) : assets puis fallback index.html.
 	handle {
+		# CSP stricte : la SPA et ses assets sont servis depuis la même origine.
+		# 'unsafe-inline' sur style-src couvre les styles inline (React, `style={…}`).
+		header Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
 		root * /var/www/html/frontend/dist
 		try_files {path} /index.html
 		file_server

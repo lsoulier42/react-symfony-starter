@@ -60,6 +60,32 @@ final class LoginTest extends AbstractApiTestCase
         $this->assertResponseStatusCodeSame(401);
     }
 
+    public function testTooManyFailedLoginsReturns429(): void
+    {
+        $this->createUser();
+
+        $client = static::createClient();
+
+        // login_throttling (config/packages/security.yaml) : 5 tentatives par email + IP
+        // et par minute. Les échecs consomment la fenêtre, d'où les 401 successifs.
+        for ($attempt = 0; $attempt < 5; ++$attempt) {
+            $client->request('POST', '/api/login', [
+                'json' => ['email' => 'user@example.com', 'password' => 'wrong'],
+            ]);
+
+            $this->assertResponseStatusCodeSame(401);
+        }
+
+        // Fenêtre épuisée : même le bon mot de passe est refusé avec un 429 explicite.
+        $client->request('POST', '/api/login', [
+            'json' => ['email' => 'user@example.com', 'password' => 'secret'],
+        ]);
+
+        $this->assertResponseStatusCodeSame(429);
+        $this->assertResponseHeaderSame('Retry-After', '60');
+        $this->assertJsonContains(['code' => 429]);
+    }
+
     public function testLoginWithoutCredentialsReturns401(): void
     {
         static::createClient()->request('POST', '/api/login', [

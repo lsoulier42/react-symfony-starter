@@ -22,6 +22,11 @@ security:
                 success_handler: lexik_jwt_authentication.handler.authentication_success
                 failure_handler: lexik_jwt_authentication.handler.authentication_failure
             jwt: ~
+            # Anti brute-force sur /api/login : 5 tentatives par email + IP et par
+            # minute, puis blocage (429 via App\Security\LoginThrottlingFailureHandler).
+            login_throttling:
+                max_attempts: 5
+                interval: '1 minute'
     access_control:
         - { path: ^/api/login, roles: PUBLIC_ACCESS }
         - { path: ^/api/register, roles: PUBLIC_ACCESS }

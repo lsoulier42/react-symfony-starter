@@ -234,7 +234,9 @@ Response shape of the collection (JSON-LD):
 
 Error handling: validation failures return **422** with
 `{"violations": [{"propertyPath": "email", "message": "…"}]}`; bad credentials
-return **401**; missing admin rights return **403**. The `password` hash is never
+return **401**; missing admin rights return **403**; more than 5 failed logins for the
+same email + IP within a minute return **429** with a `Retry-After` header
+(`login_throttling` + `LoginThrottlingFailureHandler`). The `password` hash is never
 serialized.
 
 Auth flow for the SPA: `POST /api/login` → store the JWT in `localStorage`

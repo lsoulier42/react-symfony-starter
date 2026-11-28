@@ -3,6 +3,7 @@
 namespace App\Tests;
 
 use ApiPlatform\Symfony\Bundle\Test\ApiTestCase;
+use Psr\Cache\CacheItemPoolInterface;
 use Zenstruck\Foundry\Test\Factories;
 use Zenstruck\Foundry\Test\ResetDatabase;
 
@@ -16,4 +17,15 @@ abstract class AbstractApiTestCase extends ApiTestCase
 {
     use Factories;
     use ResetDatabase;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        // login_throttling stocke sa fenêtre dans un cache persistant (var/cache/test) :
+        // on le vide pour que la limite d'essais soit identique à chaque exécution.
+        $pool = self::getContainer()->get('cache.rate_limiter');
+        \assert($pool instanceof CacheItemPoolInterface);
+        $pool->clear();
+    }
 }

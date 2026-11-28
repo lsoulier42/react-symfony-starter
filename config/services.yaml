@@ -15,3 +15,8 @@ services:
     App\OpenApi\OpenApiFactoryDecorator:
         decorates: api_platform.openapi.factory
         arguments: ['@.inner']
+    # login_throttling lève une exception dont le code vaut 0 : le handler Lexik
+    # répondrait 401. On décore ce handler pour renvoyer un vrai 429.
+    App\Security\LoginThrottlingFailureHandler:
+        decorates: lexik_jwt_authentication.handler.authentication_failure
+        arguments: ['@.inner']
