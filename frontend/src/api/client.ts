@@ -1,4 +1,5 @@
 import axios from 'axios';
+import { navigateTo } from '../lib/navigate';
 
 export const TOKEN_KEY = 'starter_token';
 
@@ -21,7 +22,7 @@ apiClient.interceptors.response.use(
     // A 401 on any protected call means an expired/invalid token: drop it and go back to login.
     if (error.response?.status === 401 && window.location.pathname !== '/login') {
       localStorage.removeItem(TOKEN_KEY);
-      window.location.assign('/login');
+      navigateTo('/login');
     }
     return Promise.reject(error);
   },

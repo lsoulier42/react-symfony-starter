@@ -53,6 +53,9 @@ frontend-build:
 frontend-lint:
 	cd frontend && npm run lint
 
+frontend-test:
+	cd frontend && npm run test
+
 test:
 	$(DOCKER_COMPOSE_DEV) exec php php ./bin/phpunit
 
@@ -83,4 +86,4 @@ restart:
 destroy:
 	$(DOCKER_COMPOSE_DEV) down -v
 
-.PHONY: install composer-install composer-update start start-verbose stop connect clear jwt frontend-install frontend-dev frontend-build frontend-lint test phpstan cs csfix migrate fixtures logs worker-logs restart destroy
+.PHONY: install composer-install composer-update start start-verbose stop connect clear jwt frontend-install frontend-dev frontend-build frontend-lint frontend-test test phpstan cs csfix migrate fixtures logs worker-logs restart destroy

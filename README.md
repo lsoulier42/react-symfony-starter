@@ -328,6 +328,7 @@ npm install
 npm run dev        # http://localhost:5173 (proxies /api → http://localhost:8081)
 npm run build      # tsc --noEmit && vite build → dist/ (served by FrankenPHP in prod)
 npm run lint       # ESLint
+npm run test       # Vitest + Testing Library (guards, client axios)
 ```
 
 ### Screens
@@ -397,6 +398,7 @@ php bin/console doctrine:fixtures:load         # load fixtures
 | `make frontend-dev` | Start the Vite dev server (HMR) on `:5173`. |
 | `make frontend-build` | Type-check and build the SPA into `frontend/dist`. |
 | `make frontend-lint` | ESLint on the SPA. |
+| `make frontend-test` | Vitest unit tests on the SPA. |
 | `make composer-install` / `make composer-update` | Composer in the PHP container. |
 | `make migrate` / `make fixtures` | Migrations / fixtures (`--no-interaction`). |
 | `make test` | PHPUnit suite in the container. |
@@ -432,6 +434,7 @@ pagination, filters, enable/disable, role change, delete).
 | Code style (PHP) | `vendor/bin/phpcs` | `phpcs.xml.dist` — PSR-12. |
 | Unit/API tests | `php bin/phpunit` | `phpunit.xml.dist` — PHPUnit 12. |
 | Lint (frontend) | `npm run lint` (in `frontend/`) | ESLint (typescript-eslint, react-hooks). |
+| Unit tests (frontend) | `npm run test` (in `frontend/`) | Vitest + jsdom + Testing Library (`vitest.config.ts`). |
 | Types/build (frontend) | `npm run build` (in `frontend/`) | `tsc --noEmit` + `vite build`. |
 
 All gates must be green before committing.
