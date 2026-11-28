@@ -37,3 +37,12 @@
 phpstan.neon
 ###< phpstan/phpstan ###
 CLAUDE.md
+
+# Artefacts générés par Symfony (aide IDE / schéma de configuration), régénérés au warmup
+/config/reference.php
+/config/schema.json
+
+# Config CSRF inutilisée par cette API stateless : supprimée volontairement.
+# Le recipe reste marqué comme installé dans symfony.lock (version 8.2) pour que
+# `composer update` ne la recrée pas ; on l'ignore aussi en dernier recours.
+/config/packages/csrf_protection.yaml
