@@ -437,9 +437,13 @@ php tools/coverage-threshold.php build/coverage/clover.xml   # COVERAGE_MIN, def
 ```
 
 `tools/coverage-threshold.php` exits with `1` when the covered-line percentage
-falls below `COVERAGE_MIN` (set in `.github/workflows/ci.yml`), `2` when the
-report is missing or unreadable. The threshold is a ratchet: raise it when the
-suite grows, never lower it to unblock a red build.
+falls below `COVERAGE_MIN` (set in `.github/workflows/ci.yml`, `80` by default in
+the script), `2` when the report is missing or unreadable. The threshold is a
+ratchet: raise it when the suite grows, never lower it to unblock a red build.
+
+Current floor: **42 %** of lines (85/199 statements). The uncovered part is mostly
+entity property hooks, traits and data fixtures, which the API tests exercise only
+through Doctrine hydration — the next tranche of tests should raise this floor.
 
 The job runs on **PHP 8.5** because no coverage driver supports PHP 8.6 yet
 (Xdebug stops at 8.5, pcov does not compile); `composer.json` allows `^8.5`, so
