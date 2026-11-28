@@ -1,0 +1,45 @@
+name: Renovate
+
+# Dependabot ne sait pas lire docker-compose.yaml : Renovate prend le relais sur
+# les images épinglées du compose (postgres, node du service frontend, mailpit).
+# Composer, npm et le Dockerfile FrankenPHP restent gérés par Dependabot
+# (.github/dependabot.yml), d'où `enabledManagers` limité à docker-compose.
+on:
+  schedule:
+    # Mardi 05:00 UTC : Dependabot passe le lundi, on évite d'empiler les PRs.
+    - cron: "0 5 * * 2"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: renovate
+  cancel-in-progress: false
+
+jobs:
+  renovate:
+    name: Renovate · images docker-compose
+    runs-on: ubuntu-latest
+    env:
+      # PAT fine-grained : contents: write + pull_requests: write (secret de dépôt).
+      RENOVATE_TOKEN: ${{ secrets.RENOVATE_TOKEN }}
+    steps:
+      - name: Vérifier le secret RENOVATE_TOKEN
+        run: |
+          if [ -z "$RENOVATE_TOKEN" ]; then
+            echo "::warning::RENOVATE_TOKEN absent : Renovate est ignoré. Crée un PAT (contents: write, pull_requests: write) et ajoute-le en secret de dépôt RENOVATE_TOKEN."
+          fi
+
+      - name: Checkout
+        if: env.RENOVATE_TOKEN != ''
+        uses: actions/checkout@v4
+
+      - name: Renovate
+        if: env.RENOVATE_TOKEN != ''
+        uses: renovatebot/github-action@v48.0.0
+        with:
+          token: ${{ secrets.RENOVATE_TOKEN }}
+        env:
+          RENOVATE_REPOSITORIES: ${{ github.repository }}
+          LOG_LEVEL: info

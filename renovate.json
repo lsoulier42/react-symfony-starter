@@ -1,0 +1,18 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended"],
+  "enabledManagers": ["docker-compose"],
+  "dependencyDashboard": { "enabled": false },
+  "timezone": "Europe/Paris",
+  "schedule": ["before 7am on tuesday"],
+  "commitMessagePrefix": "chore(docker)",
+  "prConcurrentLimit": 3,
+  "prHourlyLimit": 1,
+  "packageRules": [
+    {
+      "description": "Un seul lot pour les bumps mineurs/patchs des images de compose",
+      "matchUpdateTypes": ["minor", "patch", "digest"],
+      "groupName": "compose-images"
+    }
+  ]
+}

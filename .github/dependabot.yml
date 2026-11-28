@@ -45,6 +45,12 @@ updates:
     open-pull-requests-limit: 5
     commit-message:
       prefix: "chore(frontend)"
+    ignore:
+      # typescript-eslint exige `typescript <6.1.0` : TypeScript 7 resterait
+      # rouge et occuperait un slot, on la bloque jusqu'au support effectif.
+      - dependency-name: "typescript"
+        update-types:
+          - "version-update:semver-major"
     groups:
       react:
         patterns:
