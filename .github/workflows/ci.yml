@@ -35,7 +35,7 @@ jobs:
       # Doctrine appends '_test' to the database name in the test environment
       DATABASE_URL: postgresql://root:password@127.0.0.1:5432/symfony?serverVersion=18&charset=utf8
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - uses: shivammathur/setup-php@v2
         with:
@@ -73,7 +73,7 @@ jobs:
       run:
         working-directory: frontend
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - uses: actions/setup-node@v4
         with:
@@ -94,7 +94,7 @@ jobs:
     name: Docker · FrankenPHP image build
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Validate compose file
         run: docker compose config --quiet
