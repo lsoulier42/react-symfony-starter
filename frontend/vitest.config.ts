@@ -19,10 +19,11 @@ export default defineConfig({
         'src/auth/**': { statements: 95, branches: 95, functions: 95, lines: 95 },
         'src/api/client.ts': { statements: 95, branches: 90, functions: 95, lines: 95 },
         'src/lib/utils.ts': { statements: 95, branches: 95, functions: 95, lines: 95 },
+        'src/pages/LoginPage.tsx': { statements: 95, branches: 90, functions: 95, lines: 95 },
         'src/pages/admin/**': { statements: 90, branches: 90, functions: 90, lines: 90 },
         // Plancher global calé sur le niveau atteint (2026-11) : il monte à chaque
-        // tranche de tests (login, profil, inscription) jusqu'à couvrir toutes les pages.
-        global: { statements: 44, branches: 54, functions: 53, lines: 43 },
+        // tranche de tests (profil, inscription, layout) jusqu'à couvrir toutes les pages.
+        global: { statements: 56, branches: 63, functions: 61, lines: 55 },
       },
     },
   },
