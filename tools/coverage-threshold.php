@@ -32,14 +32,14 @@ $statements = (int) $metrics['statements'];
 $covered = (int) $metrics['coveredstatements'];
 
 if (0 === $statements) {
-    fwrite(STDERR, "Aucune instruction mesurée : vérifiez la section <source> de phpunit.xml.dist.\n");
+    fwrite(STDERR, "Aucune ligne mesurée : vérifiez la section <source> de phpunit.xml.dist.\n");
     exit(2);
 }
 
 $percent = 100 * $covered / $statements;
 
 printf(
-    "Couverture des lignes : %.2f %% (%d/%d instructions) — seuil minimal %.2f %%\n",
+    "Couverture des lignes : %.2f %% (%d/%d) — seuil minimal %.2f %%\n",
     $percent,
     $covered,
     $statements,

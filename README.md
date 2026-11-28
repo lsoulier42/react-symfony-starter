@@ -441,9 +441,16 @@ falls below `COVERAGE_MIN` (set in `.github/workflows/ci.yml`, `80` by default i
 the script), `2` when the report is missing or unreadable. The threshold is a
 ratchet: raise it when the suite grows, never lower it to unblock a red build.
 
-Current floor: **42 %** of lines (85/199 statements). The uncovered part is mostly
-entity property hooks, traits and data fixtures, which the API tests exercise only
-through Doctrine hydration — the next tranche of tests should raise this floor.
+Current floor: **42 %** of lines (85/199). The uncovered mass is
+`QueryBuilderHelper` (0/36), the data fixtures (0/26), the OpenAPI decorator (1/10),
+the repository / slug / soft-delete abstractions and the entity lifecycle glue,
+none of which the API tests reach. The next tranche of tests should raise this
+floor.
+
+The job runs Xdebug rather than pcov on purpose: pcov 1.0.12 does not instrument
+property-hook bodies (it reports a single hit on a line past the end of the file),
+which would silently shrink the denominator as soon as a hook is introduced. Both
+drivers report the same 85/199 on the current code.
 
 The job runs on **PHP 8.5** because no coverage driver supports PHP 8.6 yet
 (Xdebug stops at 8.5, pcov does not compile); `composer.json` allows `^8.5`, so

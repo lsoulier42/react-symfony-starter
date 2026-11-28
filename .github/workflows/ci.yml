@@ -98,7 +98,10 @@ jobs:
         with:
           php-version: '8.5'
           extensions: ctype, iconv, intl, mbstring, pdo_pgsql, pgsql, sodium, zip
-          coverage: pcov
+          # xdebug et non pcov : pcov 1.0.12 ne mesure pas les corps des propriétés
+          # à hooks (un seul hit rapporté, sur une ligne inexistante). Vérifié sur
+          # ce code : les deux drivers donnent le même 42.71 % (85/199).
+          coverage: xdebug
 
       - name: Cache Composer dependencies
         uses: actions/cache@v6
@@ -116,7 +119,7 @@ jobs:
         run: >-
           php -d memory_limit=512M bin/phpunit
           --coverage-clover build/coverage/clover.xml
-          --coverage-text
+          --coverage-text --show-uncovered-for-coverage-text
 
       - name: Seuil minimal de couverture
         run: php tools/coverage-threshold.php build/coverage/clover.xml
