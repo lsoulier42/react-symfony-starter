@@ -66,6 +66,57 @@ jobs:
       - name: Tests (PHPUnit)
         run: php bin/phpunit
 
+  # Aucun driver de couverture n'existe encore pour PHP 8.6 (Xdebug s'arrête à 8.5,
+  # pcov ne compile pas) : la couverture tourne donc en PHP 8.5, version acceptée
+  # par composer.json (^8.5). Les quality gates restent, eux, en 8.6.
+  coverage:
+    name: Backend · PHP 8.5 · couverture
+    runs-on: ubuntu-latest
+    services:
+      database:
+        image: postgres:18.2-alpine
+        env:
+          POSTGRES_USER: root
+          POSTGRES_PASSWORD: password
+          POSTGRES_DB: symfony
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U root -d symfony"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      DATABASE_URL: postgresql://root:password@127.0.0.1:5432/symfony?serverVersion=18&charset=utf8
+      # Plancher de couverture des lignes (en %) : casse le job s'il n'est plus atteint.
+      COVERAGE_MIN: 80
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.5'
+          extensions: ctype, iconv, intl, mbstring, pdo_pgsql, pgsql, sodium, zip
+          coverage: pcov
+
+      - name: Cache Composer dependencies
+        uses: actions/cache@v6
+        with:
+          path: vendor
+          key: ${{ runner.os }}-php-coverage-${{ hashFiles('composer.lock') }}
+
+      - name: Install Composer dependencies
+        run: composer install --no-interaction --prefer-dist --no-progress
+
+      - name: Generate JWT keys
+        run: php bin/console lexik:jwt:generate-keypair --overwrite --no-interaction
+
+      - name: Tests (PHPUnit) + rapport de couverture
+        run: php -d memory_limit=512M bin/phpunit --coverage-clover build/coverage/clover.xml
+
+      - name: Seuil minimal de couverture
+        run: php tools/coverage-threshold.php build/coverage/clover.xml
+
   frontend:
     name: Frontend · Node 24 · lint + build
     runs-on: ubuntu-latest

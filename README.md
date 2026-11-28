@@ -427,6 +427,24 @@ registration (201, 422 duplicates/invalid payloads, forced role), login (token,
 password change, email conflict) and admin user management (401/403 guards,
 pagination, filters, enable/disable, role change, delete).
 
+### Coverage gate
+
+The CI produces a Clover report and then enforces a minimum:
+
+```bash
+php bin/phpunit --coverage-clover build/coverage/clover.xml
+php tools/coverage-threshold.php build/coverage/clover.xml   # COVERAGE_MIN, default 80
+```
+
+`tools/coverage-threshold.php` exits with `1` when the covered-line percentage
+falls below `COVERAGE_MIN` (set in `.github/workflows/ci.yml`), `2` when the
+report is missing or unreadable. The threshold is a ratchet: raise it when the
+suite grows, never lower it to unblock a red build.
+
+The job runs on **PHP 8.5** because no coverage driver supports PHP 8.6 yet
+(Xdebug stops at 8.5, pcov does not compile); `composer.json` allows `^8.5`, so
+the same lock file is exercised. Quality gates keep running on 8.6.
+
 ## 🔍 Code quality
 
 | Tool | Command | Configuration |
@@ -437,6 +455,7 @@ pagination, filters, enable/disable, role change, delete).
 | Lint (frontend) | `npm run lint` (in `frontend/`) | ESLint (typescript-eslint, react-hooks). |
 | Unit tests (frontend) | `npm run test` (in `frontend/`) | Vitest + jsdom + Testing Library (`vitest.config.ts`). |
 | Coverage (frontend) | `npm run test:coverage` (in `frontend/`, run by the CI) | `coverage.thresholds` in `vitest.config.ts`. |
+| Coverage (backend) | `php tools/coverage-threshold.php build/coverage/clover.xml` (CI) | `COVERAGE_MIN` in `.github/workflows/ci.yml`. |
 | Types/build (frontend) | `npm run build` (in `frontend/`) | `tsc --noEmit` + `vite build`. |
 
 All gates must be green before committing.

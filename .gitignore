@@ -25,6 +25,9 @@
 .idea
 /docker/db/postgresql/
 !/docker/db/.gitkeep
+
+# Rapports générés (couverture PHPUnit, etc.)
+/build/
 ###> squizlabs/php_codesniffer ###
 /.phpcs-cache
 ###< squizlabs/php_codesniffer ###
