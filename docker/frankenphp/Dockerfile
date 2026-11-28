@@ -1,6 +1,6 @@
 # Image épinglée pour des builds reproductibles : https://hub.docker.com/r/dunglas/frankenphp/tags
 # Tag par défaut = Debian Trixie (variante recommandée par les mainteneurs).
-FROM dunglas/frankenphp:1.12.7-php8.5
+FROM dunglas/frankenphp:1.14.0-php8.6
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
         git \
@@ -10,7 +10,10 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && rm -rf /var/lib/apt/lists/*
 
 # Même jeu d'extensions que l'ancienne image FPM, sans xdebug, + opcache et Composer.
-RUN install-php-extensions pgsql pdo_pgsql intl zip apcu mbstring sodium opcache @composer
+# apcu est retiré : la 5.1.28 (dernière version PECL stable) ne compile pas sur PHP 8.6
+# (php_verror a changé de signature). Le cache Symfony utilise le filesystem par défaut ;
+# à réintégrer quand APCu publiera une version compatible 8.6.
+RUN install-php-extensions pgsql pdo_pgsql intl zip mbstring sodium opcache @composer
 
 # Configuration PHP applicative.
 COPY ./conf.d/10-app.ini $PHP_INI_DIR/conf.d/10-app.ini

@@ -1,6 +1,6 @@
 api_platform:
     title: 'Starter Kit API'
-    description: 'API du starter kit Symfony 8.1 (API Platform 4) + React 19.'
+    description: 'API du starter kit Symfony 8.2 (API Platform 4) + React 19.'
     version: '%env(APP_VERSION)%'
     defaults:
         stateless: true

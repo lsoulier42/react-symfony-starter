@@ -1,9 +1,9 @@
-<h1 align="center">Starter Kit — Symfony 8.1 (API Platform 4) + React 19 · Docker</h1>
+<h1 align="center">Starter Kit — Symfony 8.2 (API Platform 4) + React 19 · Docker</h1>
 
 <p align="center">
-  <a href="https://www.php.net/releases/8.5/en.php"><img alt="PHP 8.5" src="https://img.shields.io/badge/PHP-8.5-777BB4?style=flat-square&logo=php&logoColor=white" /></a>
-  <a href="https://frankenphp.dev"><img alt="FrankenPHP" src="https://img.shields.io/badge/FrankenPHP-1.12-0B5C6B?style=flat-square" /></a>
-  <a href="https://symfony.com/releases/8.1"><img alt="Symfony 8.1" src="https://img.shields.io/badge/Symfony-8.1-000000?style=flat-square&logo=symfony&logoColor=white" /></a>
+  <a href="https://www.php.net/releases/8.6/en.php"><img alt="PHP 8.6" src="https://img.shields.io/badge/PHP-8.6-777BB4?style=flat-square&logo=php&logoColor=white" /></a>
+  <a href="https://frankenphp.dev"><img alt="FrankenPHP" src="https://img.shields.io/badge/FrankenPHP-1.14-0B5C6B?style=flat-square" /></a>
+  <a href="https://symfony.com/releases/8.2"><img alt="Symfony 8.2" src="https://img.shields.io/badge/Symfony-8.2-000000?style=flat-square&logo=symfony&logoColor=white" /></a>
   <a href="https://api-platform.com"><img alt="API Platform 4" src="https://img.shields.io/badge/API%20Platform-4-0e83cd?style=flat-square" /></a>
   <a href="https://react.dev"><img alt="React 19" src="https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react&logoColor=white" /></a>
   <a href="https://vite.dev"><img alt="Vite" src="https://img.shields.io/badge/Vite-8-646CFF?style=flat-square&logo=vite&logoColor=white" /></a>
@@ -14,8 +14,8 @@
 </p>
 
 <p align="center">
-  A decoupled starter kit: a containerized <strong>API-only Symfony 8.1</strong> backend
-  (PHP 8.5 on <strong>FrankenPHP</strong>, <strong>API Platform 4</strong>, JWT auth) and a <strong>React 19</strong> SPA
+  A decoupled starter kit: a containerized <strong>API-only Symfony 8.2</strong> backend
+  (PHP 8.6 on <strong>FrankenPHP</strong>, <strong>API Platform 4</strong>, JWT auth) and a <strong>React 19</strong> SPA
   (Vite, Tailwind CSS 4, lucide icons) — login, registration, user profile and
   admin user-management screens included.
 </p>
@@ -47,7 +47,7 @@
 This repository is a **starter kit** for building a modern web application with a
 separated API and frontend:
 
-- a **backend** in Symfony 8.1 running in **API-only mode** with **API Platform 4**:
+- a **backend** in Symfony 8.2 running in **API-only mode** with **API Platform 4**:
   one `User` resource (admin CRUD), a public registration endpoint, a JWT login,
   and a `/api/me` profile endpoint;
 - a **frontend** in **React 19 + Vite + Tailwind CSS 4 + lucide-react** with four
@@ -82,7 +82,7 @@ separated API and frontend:
   with lucide icons; guards (`RequireAuth`, `RequireRole ROLE_ADMIN`).
 - **Same-origin in production**: FrankenPHP serves the SPA and runs the API, so there
   is no CORS and no exposed credentials beyond the JWT in `localStorage`.
-- **Full containerization**: FrankenPHP (Caddy + PHP 8.5), a dedicated Messenger worker,
+- **Full containerization**: FrankenPHP (Caddy + PHP 8.6), a dedicated Messenger worker,
   PostgreSQL 18, Mailpit and an optional Vite container (`node:24-alpine`).
 - **Strict quality gates**: PHPStan level 6, PHP_CodeSniffer (PSR-12), PHPUnit 12,
   ESLint and `tsc` for the frontend.
@@ -93,13 +93,13 @@ separated API and frontend:
 
 | Area | Technology | Version |
 |---|---|---|
-| Language | PHP (FrankenPHP) | **8.5** |
-| Framework | Symfony | **8.1** |
+| Language | PHP (FrankenPHP) | **8.6** |
+| Framework | Symfony | **8.2** |
 | API | API Platform | **4.x** |
 | Auth | Lexik JWT (stateless) | **3.x** |
 | Database | PostgreSQL | **18** (`postgres:18.2-alpine`) |
 | ORM | Doctrine ORM / DBAL | **3.6** / **4.4** |
-| App server | FrankenPHP (Caddy) | **1.12** (`1.12.7-php8.5`) |
+| App server | FrankenPHP (Caddy) | **1.14** (`1.14.0-php8.6`) |
 | Mail (dev) | Mailpit | `axllent/mailpit` |
 | Frontend framework | React (+ TypeScript) | **19.x** |
 | Frontend tooling | Vite | **8.x** |
@@ -120,7 +120,7 @@ separated API and frontend:
   DEV: Vite dev server (:5173, HMR)               PROD: FrankenPHP (:8081)
   proxy /api ──────────────┐                              │
        ┌───────────────────▼──────┐                       ├─ /    → frontend/dist (SPA)
-       │  Symfony 8.1 (API only)  │  ── /api ─────────────┘
+       │  Symfony 8.2 (API only)  │  ── /api ─────────────┘
        │  API Platform 4          │  /api/login, /api/register
        │  JWT (Lexik)             │  /api/me (profile)
        │  Doctrine ORM 3          │  /api/users (admin CRUD)
@@ -443,15 +443,18 @@ Orchestration is described in `docker-compose.yaml` (5 services):
 | Service | Image / build | Role |
 |---|---|---|
 | `database` | `postgres:18.2-alpine` | PostgreSQL 18, `pg_isready` healthcheck, persistent volume. |
-| `php` | build `docker/frankenphp` | FrankenPHP (Caddy + PHP 8.5) + Composer + extensions (pgsql, intl, apcu, opcache, sodium…). Serves the built SPA and runs the API in classic mode. |
+| `php` | build `docker/frankenphp` | FrankenPHP (Caddy + PHP 8.6) + Composer + extensions (pgsql, intl, opcache, sodium…). Serves the built SPA and runs the API in classic mode. |
 | `worker` | same build | `messenger:consume async` (dedicated container, no supervisord). |
 | `frontend` | `node:24-alpine` (dev) | Vite dev server with HMR (optional; the host `npm run dev` works too). |
 | `mailer` | `axllent/mailpit` | SMTP sink + web interface. |
 
 Notable points:
 
-- The image is built from `dunglas/frankenphp:1.12.7-php8.5` (pinned tag) with
+- The image is built from `dunglas/frankenphp:1.14.0-php8.6` (pinned tag) with
   `install-php-extensions` for reproducible builds; Xdebug is not included.
+- `apcu` is intentionally absent: the latest stable PECL release (5.1.28) does not
+  compile on PHP 8.6. The Symfony cache uses the filesystem adapter, so nothing is
+  lost; add it back once APCu ships a PHP 8.6-compatible release.
 - The `docker` user (non-root, no sudo) is aligned with the host UID/GID through
   build args (`HOST_UID`/`HOST_GROUP_ID` exported by the Makefile), avoiding
   permission issues with mounted volumes.
