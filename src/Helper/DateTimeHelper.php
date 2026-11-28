@@ -29,6 +29,6 @@ class DateTimeHelper
     {
         $year = $date->format('Y');
         $month = (int)$date->format('m');
-        return self::FRENCH_MONTHS[$month] . " " . $year;
+        return self::FRENCH_MONTHS[$month - 1] . " " . $year;
     }
 }
