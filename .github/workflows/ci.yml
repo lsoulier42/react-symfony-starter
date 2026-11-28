@@ -90,7 +90,7 @@ jobs:
       DATABASE_URL: postgresql://root:password@127.0.0.1:5432/symfony?serverVersion=18&charset=utf8
       # Plancher de couverture des lignes (en %) : casse le job s'il n'est plus atteint.
       # Cliquet : relevé à chaque tranche de tests, jamais baissé pour débloquer.
-      COVERAGE_MIN: 90
+      COVERAGE_MIN: 95
     steps:
       - uses: actions/checkout@v7
 

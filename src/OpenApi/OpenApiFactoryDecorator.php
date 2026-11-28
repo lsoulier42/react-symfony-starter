@@ -19,14 +19,16 @@ final class OpenApiFactoryDecorator implements OpenApiFactoryInterface
     public function __invoke(array $context = []): OpenApi
     {
         $openApi = ($this->decorated)($context);
-        $schemes = $openApi->getComponents()->getSecuritySchemes() ?? [];
+        $components = $openApi->getComponents();
+        // withSecuritySchemes() only accepts an ArrayObject and returns a clone: the
+        // schemes must therefore be rebuilt and re-attached through withComponents().
+        $schemes = $components->getSecuritySchemes() ?? new \ArrayObject();
         $schemes['JWT'] = new SecurityScheme(
             type: 'http',
             scheme: 'bearer',
             bearerFormat: 'JWT',
         );
-        $openApi->getComponents()->withSecuritySchemes($schemes);
 
-        return $openApi;
+        return $openApi->withComponents($components->withSecuritySchemes($schemes));
     }
 }
