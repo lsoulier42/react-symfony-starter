@@ -15,12 +15,14 @@ export default defineConfig({
       include: ['src/**/*.{ts,tsx}'],
       exclude: ['src/**/*.test.{ts,tsx}', 'src/test/**', 'src/main.tsx', 'src/vite-env.d.ts'],
       thresholds: {
-        // Socle verrouillé : auth et client HTTP sont censés rester quasi complets.
+        // Modules verrouillés : testés de bout en bout, ils doivent le rester.
         'src/auth/**': { statements: 95, branches: 95, functions: 95, lines: 95 },
         'src/api/client.ts': { statements: 95, branches: 90, functions: 95, lines: 95 },
-        // Plancher global : les pages et composants ne sont pas encore testés, il
-        // empêche seulement de descendre sous le niveau atteint (couverture 2026-11).
-        global: { statements: 15, branches: 15, functions: 14, lines: 15 },
+        'src/lib/utils.ts': { statements: 95, branches: 95, functions: 95, lines: 95 },
+        'src/pages/admin/**': { statements: 90, branches: 90, functions: 90, lines: 90 },
+        // Plancher global calé sur le niveau atteint (2026-11) : il monte à chaque
+        // tranche de tests (login, profil, inscription) jusqu'à couvrir toutes les pages.
+        global: { statements: 44, branches: 54, functions: 53, lines: 43 },
       },
     },
   },
