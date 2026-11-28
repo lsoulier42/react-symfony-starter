@@ -90,8 +90,8 @@ jobs:
       - name: Type-check + build (Vite)
         run: npm run build
 
-      - name: Tests (Vitest)
-        run: npm run test
+      - name: Tests (Vitest) + seuils de couverture
+        run: npm run test:coverage
 
   docker:
     name: Docker · FrankenPHP image build
