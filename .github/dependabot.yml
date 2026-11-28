@@ -62,22 +62,10 @@ updates:
           - "minor"
           - "patch"
 
-  # Images épinglées de docker-compose.yaml (postgres, node du service frontend, mailpit)
-  - package-ecosystem: "docker"
-    directory: "/"
-    schedule:
-      interval: "weekly"
-      day: "monday"
-      time: "06:00"
-      timezone: "Europe/Paris"
-    open-pull-requests-limit: 5
-    commit-message:
-      prefix: "chore(docker)"
-    groups:
-      compose-images:
-        update-types:
-          - "minor"
-          - "patch"
+  # NOTE : les images de docker-compose.yaml (postgres, node du service frontend, mailpit)
+  # ne sont pas couvertes ici : l'écosystème `docker` de Dependabot ne lit que les
+  # Dockerfiles ("No Dockerfiles nor Kubernetes YAML found in /"). Les bumpers à la main
+  # ou via Renovate (qui gère docker-compose) le jour où on en aura besoin.
 
   # Image de base FrankenPHP du Dockerfile applicatif (tag épinglé 1.14.0-php8.6)
   - package-ecosystem: "docker"
