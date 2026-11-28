@@ -38,6 +38,16 @@ function collection(member: UserDto[], totalItems = member.length): UsersCollect
   return { '@context': '/api/contexts/User', '@id': '/api/users', '@type': 'Collection', totalItems, member };
 }
 
+function apiError(status: number, data: unknown): AxiosError {
+  return new AxiosError('Request failed', 'ERR_BAD_REQUEST', undefined, undefined, {
+    data,
+    status,
+    statusText: '',
+    headers: {},
+    config: { headers: {} },
+  } as never);
+}
+
 function renderUsersPage(currentEmail = ADMIN_EMAIL) {
   const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false, gcTime: 0 } } });
   const auth: AuthContextValue = {
@@ -212,6 +222,15 @@ describe('UsersPage · mutations', () => {
     await waitFor(() => expect(patchUserMock).toHaveBeenCalledWith(4, { roles: ['ROLE_USER'] }));
   });
 
+  it('rafraîchit la liste au clic sur Actualiser', async () => {
+    await renderWithUsers([makeUser()]);
+    expect(getUsersMock).toHaveBeenCalledTimes(1);
+
+    fireEvent.click(screen.getByTitle('Actualiser'));
+
+    await waitFor(() => expect(getUsersMock).toHaveBeenCalledTimes(2));
+  });
+
   it('supprime un compte après confirmation', async () => {
     const confirm = vi.spyOn(window, 'confirm').mockReturnValue(true);
     deleteUserMock.mockResolvedValue(undefined);
@@ -233,16 +252,18 @@ describe('UsersPage · mutations', () => {
     expect(deleteUserMock).not.toHaveBeenCalled();
   });
 
+  it('affiche le message d’erreur quand la suppression échoue', async () => {
+    vi.spyOn(window, 'confirm').mockReturnValue(true);
+    deleteUserMock.mockRejectedValue(apiError(403, { code: 403, message: 'Ce compte ne peut pas être supprimé.' }));
+    await renderWithUsers([makeUser({ id: 9 })]);
+
+    fireEvent.click(screen.getByTitle('Supprimer le compte'));
+
+    expect(await screen.findByRole('alert')).toHaveTextContent('Ce compte ne peut pas être supprimé.');
+  });
+
   it('affiche le message d’erreur renvoyé par l’API quand une mutation échoue', async () => {
-    patchUserMock.mockRejectedValue(
-      new AxiosError('Request failed', 'ERR_BAD_REQUEST', undefined, undefined, {
-        data: { code: 400, message: 'Impossible de désactiver ce compte.' },
-        status: 400,
-        statusText: '',
-        headers: {},
-        config: { headers: {} },
-      } as never),
-    );
+    patchUserMock.mockRejectedValue(apiError(400, { code: 400, message: 'Impossible de désactiver ce compte.' }));
     await renderWithUsers([makeUser({ id: 5 })]);
 
     fireEvent.click(screen.getByTitle('Désactiver le compte'));
