@@ -1,11 +1,11 @@
-<h1 align="center">Starter Kit — Symfony 8.2 (API Platform 4) + React 19 · Docker</h1>
+<h1 align="center">Starter Kit — Symfony 8.2 (API Platform 4) + React 19.3 · Docker</h1>
 
 <p align="center">
   <a href="https://www.php.net/releases/8.6/en.php"><img alt="PHP 8.6" src="https://img.shields.io/badge/PHP-8.6-777BB4?style=flat-square&logo=php&logoColor=white" /></a>
   <a href="https://frankenphp.dev"><img alt="FrankenPHP" src="https://img.shields.io/badge/FrankenPHP-1.14-0B5C6B?style=flat-square" /></a>
   <a href="https://symfony.com/releases/8.2"><img alt="Symfony 8.2" src="https://img.shields.io/badge/Symfony-8.2-000000?style=flat-square&logo=symfony&logoColor=white" /></a>
   <a href="https://api-platform.com"><img alt="API Platform 4" src="https://img.shields.io/badge/API%20Platform-4-0e83cd?style=flat-square" /></a>
-  <a href="https://react.dev"><img alt="React 19" src="https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react&logoColor=white" /></a>
+  <a href="https://react.dev"><img alt="React 19.3" src="https://img.shields.io/badge/React-19.3-61DAFB?style=flat-square&logo=react&logoColor=white" /></a>
   <a href="https://vite.dev"><img alt="Vite" src="https://img.shields.io/badge/Vite-8-646CFF?style=flat-square&logo=vite&logoColor=white" /></a>
   <a href="https://tailwindcss.com"><img alt="Tailwind CSS 4" src="https://img.shields.io/badge/Tailwind-4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white" /></a>
   <a href="https://www.postgresql.org/"><img alt="PostgreSQL 18" src="https://img.shields.io/badge/PostgreSQL-18-336791?style=flat-square&logo=postgresql&logoColor=white" /></a>
@@ -15,7 +15,7 @@
 
 <p align="center">
   A decoupled starter kit: a containerized <strong>API-only Symfony 8.2</strong> backend
-  (PHP 8.6 on <strong>FrankenPHP</strong>, <strong>API Platform 4</strong>, JWT auth) and a <strong>React 19</strong> SPA
+  (PHP 8.6 on <strong>FrankenPHP</strong>, <strong>API Platform 4</strong>, JWT auth) and a <strong>React 19.3</strong> SPA
   (Vite, Tailwind CSS 4, lucide icons) — login, registration, user profile and
   admin user-management screens included.
 </p>
@@ -50,7 +50,7 @@ separated API and frontend:
 - a **backend** in Symfony 8.2 running in **API-only mode** with **API Platform 4**:
   one `User` resource (admin CRUD), a public registration endpoint, a JWT login,
   and a `/api/me` profile endpoint;
-- a **frontend** in **React 19 + Vite + Tailwind CSS 4 + lucide-react** with four
+- a **frontend** in **React 19.3 + Vite + Tailwind CSS 4 + lucide-react** with four
   screens: **login**, **registration**, **user profile** (read/update own data) and
   **admin user management** (search, pagination, enable/disable, promote/demote, delete);
 - the same production origin for the SPA and the API: FrankenPHP serves the built React
@@ -77,7 +77,7 @@ separated API and frontend:
   optionally the password).
 - **Admin user management**: `GET/PATCH/DELETE /api/users` protected by `ROLE_ADMIN`
   with email/name search filters and a boolean `isActive` filter.
-- **React 19 SPA**: TypeScript, React Router 7, TanStack Query 5, axios with a Bearer
+- **React 19.3 SPA**: TypeScript, React Router 8, TanStack Query 5, axios with a Bearer
   interceptor and automatic 401 → `/login` redirect; Tailwind CSS 4 design system
   with lucide icons; guards (`RequireAuth`, `RequireRole ROLE_ADMIN`).
 - **Same-origin in production**: FrankenPHP serves the SPA and runs the API, so there
@@ -101,12 +101,12 @@ separated API and frontend:
 | ORM | Doctrine ORM / DBAL | **3.6** / **4.4** |
 | App server | FrankenPHP (Caddy) | **1.14** (`1.14.0-php8.6`) |
 | Mail (dev) | Mailpit | `axllent/mailpit` |
-| Frontend framework | React (+ TypeScript) | **19.x** |
+| Frontend framework | React (+ TypeScript) | **19.3** |
 | Frontend tooling | Vite | **8.x** |
 | Styling | Tailwind CSS | **4.x** (`@tailwindcss/vite`) |
 | Icons | lucide-react | latest |
 | Data fetching | TanStack Query / axios | **5.x** / 1.x |
-| Routing | React Router | **7.x** |
+| Routing | React Router | **8.x** |
 | Quality (back) | PHPStan / PHP_CodeSniffer / PHPUnit | **2.x** / **3.7** / **12** |
 | Quality (front) | ESLint / TypeScript | 9.x / 5.x |
 
@@ -184,7 +184,7 @@ Sign in with `admin@example.com` / `password` (admin) or `user1@example.com` /
 
 | Service | URL / host | Notes |
 |---|---|---|
-| Frontend (dev, Vite + HMR) | `http://localhost:5173` | React 19 SPA, proxies `/api`. |
+| Frontend (dev, Vite + HMR) | `http://localhost:5173` | React 19.3 SPA, proxies `/api`. |
 | Frontend (prod, built) | `http://localhost:8081` | Served by FrankenPHP after `make frontend-build`. |
 | Backend API | `http://localhost:8081/api` | API Platform + custom endpoints. |
 | Swagger UI | `http://localhost:8081/api/docs` | Interactive API documentation. |
@@ -275,7 +275,7 @@ overridable via `.env.local`, not versioned). The test environment uses `.env.te
 │   └── routes.yaml           # /api/login route + attribute routes
 ├── docker/
 │   └── frankenphp/           # Image FrankenPHP : Caddyfile (SPA + /api), conf.d, Dockerfile
-├── frontend/                 # React 19 SPA (Vite + Tailwind 4 + lucide)
+├── frontend/                 # React 19.3 SPA (Vite + Tailwind 4 + lucide)
 │   ├── src/
 │   │   ├── api/              # axios client, typed auth/users services
 │   │   ├── auth/             # AuthContext, useAuth, RequireAuth/RequireRole
@@ -315,7 +315,7 @@ The SPA lives in [`frontend/`](frontend/) and is kept intentionally small:
 |---|---|
 | Build | Vite 8 + TypeScript strict |
 | UI | Tailwind CSS 4 (`@import "tailwindcss"` + `@theme`), lucide-react icons |
-| Routing | React Router 7 (`/login`, `/register`, `/profile`, `/admin/users`) |
+| Routing | React Router 8 (`/login`, `/register`, `/profile`, `/admin/users`) |
 | Server state | TanStack Query 5 (`useQuery`/`useMutation`, cache invalidation) |
 | HTTP | axios instance (`/api` base URL, Bearer interceptor, 401 → `/login`) |
 | Auth | `AuthProvider` (JWT in `localStorage`), `useAuth`, `RequireAuth` / `RequireRole` |
