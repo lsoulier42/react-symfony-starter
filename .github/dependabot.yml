@@ -73,6 +73,26 @@ updates:
   # Dockerfiles ("No Dockerfiles nor Kubernetes YAML found in /"). Les bumpers à la main
   # ou via Renovate (qui gère docker-compose) le jour où on en aura besoin.
 
+  # Workflows GitHub Actions (.github/workflows), y compris les actions épinglées
+  # sur un SHA comme renovatebot/github-action
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "06:00"
+      timezone: "Europe/Paris"
+    open-pull-requests-limit: 3
+    commit-message:
+      prefix: "ci(actions)"
+    groups:
+      github-actions:
+        patterns:
+          - "*"
+        update-types:
+          - "minor"
+          - "patch"
+
   # Image de base FrankenPHP du Dockerfile applicatif (tag épinglé 1.14.0-php8.6)
   - package-ecosystem: "docker"
     directory: "/docker/frankenphp"
