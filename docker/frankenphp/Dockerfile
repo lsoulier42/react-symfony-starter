@@ -1,6 +1,6 @@
 # Image épinglée pour des builds reproductibles : https://hub.docker.com/r/dunglas/frankenphp/tags
 # Tag par défaut = Debian Trixie (variante recommandée par les mainteneurs).
-FROM dunglas/frankenphp:1.14.0-php8.6
+FROM dunglas/frankenphp:1.14.1-php8.6
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
         git \
